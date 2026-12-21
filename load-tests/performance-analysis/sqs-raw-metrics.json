@@ -1,0 +1,651 @@
+﻿[
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesNotVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateAgeOfOldestMessage",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesSent",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesReceived",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesDeleted",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "Queue":  "invoice-processing-dlq-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  16,
+        "Datapoints":  [
+                           {
+                               "Timestamp":  "2026-12-20T22:20:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:21:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:22:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:23:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:24:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:25:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:26:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:27:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:28:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:29:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:30:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:31:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:32:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:33:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:34:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:35:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           }
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesNotVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateAgeOfOldestMessage",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesSent",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesReceived",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesDeleted",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "Queue":  "invoice-processing-dlq-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  16,
+        "Datapoints":  [
+                           {
+                               "Timestamp":  "2026-12-20T22:47:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:48:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:49:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:50:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:51:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:52:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:53:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:54:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:55:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:56:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:57:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:58:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T22:59:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:00:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:01:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:02:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           }
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesNotVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateAgeOfOldestMessage",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesSent",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesReceived",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesDeleted",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "Queue":  "invoice-processing-dlq-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  17,
+        "Datapoints":  [
+                           {
+                               "Timestamp":  "2026-12-20T23:30:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:31:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:32:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:33:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:34:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:35:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:36:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:37:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:38:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:39:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:40:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:41:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:42:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:43:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:44:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:45:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:46:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           }
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateNumberOfMessagesNotVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "ApproximateAgeOfOldestMessage",
+        "Statistic":  "Maximum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesSent",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesReceived",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-tf",
+        "Metric":  "NumberOfMessagesDeleted",
+        "Statistic":  "Sum",
+        "PointCount":  0,
+        "Datapoints":  [
+
+                       ]
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "Queue":  "invoice-processing-dlq-tf",
+        "Metric":  "ApproximateNumberOfMessagesVisible",
+        "Statistic":  "Maximum",
+        "PointCount":  20,
+        "Datapoints":  [
+                           {
+                               "Timestamp":  "2026-12-20T23:55:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:56:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:57:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:58:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-20T23:59:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:00:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:01:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:02:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:03:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:04:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:05:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:06:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:07:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:08:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:09:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:10:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:11:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:12:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:13:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           },
+                           {
+                               "Timestamp":  "2026-12-21T00:14:00+03:00",
+                               "Maximum":  0.0,
+                               "Unit":  "Count"
+                           }
+                       ]
+    }
+]

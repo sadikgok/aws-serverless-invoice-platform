@@ -1,0 +1,34 @@
+﻿[
+    {
+        "RunId":  "20261220192112-929d5f81",
+        "Invoices":  10,
+        "StartUtc":  "\/Date(1797794472588)\/",
+        "ApiEndUtc":  "\/Date(1797794474497)\/",
+        "QueryStart":  "\/Date(1797794412588)\/",
+        "QueryEnd":  "\/Date(1797795374497)\/"
+    },
+    {
+        "RunId":  "20261220194825-8448328b",
+        "Invoices":  100,
+        "StartUtc":  "\/Date(1797796105612)\/",
+        "ApiEndUtc":  "\/Date(1797796116328)\/",
+        "QueryStart":  "\/Date(1797796045612)\/",
+        "QueryEnd":  "\/Date(1797797016328)\/"
+    },
+    {
+        "RunId":  "20261220203158-4b191fb9",
+        "Invoices":  1000,
+        "StartUtc":  "\/Date(1797798718135)\/",
+        "ApiEndUtc":  "\/Date(1797798759390)\/",
+        "QueryStart":  "\/Date(1797798658135)\/",
+        "QueryEnd":  "\/Date(1797799659390)\/"
+    },
+    {
+        "RunId":  "20261220205646-fd5482f3",
+        "Invoices":  10000,
+        "StartUtc":  "\/Date(1797800206578)\/",
+        "ApiEndUtc":  "\/Date(1797800411628)\/",
+        "QueryStart":  "\/Date(1797800146578)\/",
+        "QueryEnd":  "\/Date(1797801311628)\/"
+    }
+]

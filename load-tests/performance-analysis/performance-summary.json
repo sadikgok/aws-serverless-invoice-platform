@@ -1,0 +1,9 @@
+﻿{
+    "TotalTests":  4,
+    "TotalRequested":  11110,
+    "TotalAccepted":  11110,
+    "TotalFailed":  0,
+    "TotalRetries":  0,
+    "APISuccessPct":  100,
+    "HighestActualRPS":  48.77
+}
