@@ -385,6 +385,7 @@ Terraform state files, credentials, and sensitive configuration values must not 
 | Idempotency | Prevent duplicate business effects |
 | Distributed Locking | Coordinate concurrent processing attempts |
 | Expired Lock Recovery | Recover from abandoned processing locks |
+| Timed-out Invoice Handling | Mark invoices as `FAILED` when every attempt timed out while holding the lock |
 | Failure Handler | Persist failure information for investigation |
 | Maximum Concurrency | Protect downstream processing resources |
 
@@ -394,6 +395,15 @@ Two test invoice IDs trigger controlled failures: `INV-10003` fails once and the
 
 ```bash
 terraform apply -var="simulate_failures=true"
+```
+
+### Automated Tests
+
+Unit tests run both Lambda functions against in-memory DynamoDB tables, without an AWS account:
+
+```bash
+pip install -r tests/requirements.txt
+python -m pytest tests
 ```
 
 ### Validated Failure Scenarios

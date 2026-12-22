@@ -131,6 +131,55 @@ def archive_failure(record):
         )
 
 
+def fail_timed_out_invoice(invoice, failure_id):
+    """Mark an invoice as FAILED when its worker never released the lock."""
+    now = int(time.time())
+
+    if invoice.get("lease_until", 0) > now:
+        # A worker may still be running. Retry this DLQ message later.
+        raise RuntimeError("Invoice is still locked by an active worker")
+
+    invoice_table.update_item(
+        Key={
+            "company_id": invoice["company_id"],
+            "invoice_id": invoice["invoice_id"]
+        },
+        UpdateExpression=(
+            "SET #s = :failed, "
+            "failed_at = :now, "
+            "updated_at = :now, "
+            "last_failure_id = :failure_id, "
+            "error_message = if_not_exists(error_message, :error) "
+            "REMOVE processing_token, lease_until"
+        ),
+        ConditionExpression=(
+            "#s = :processing "
+            "AND processing_token = :token "
+            "AND lease_until <= :now"
+        ),
+        ExpressionAttributeNames={
+            "#s": "status"
+        },
+        ExpressionAttributeValues={
+            ":failed": "FAILED",
+            ":processing": "PROCESSING",
+            ":token": invoice["processing_token"],
+            ":now": now,
+            ":failure_id": failure_id,
+            ":error": "Processing timed out before completion"
+        }
+    )
+
+    log(
+        "INVOICE_MARKED_FAILED",
+        invoice_id=invoice["invoice_id"],
+        failure_id=failure_id,
+        reason="LEASE_EXPIRED"
+    )
+
+    return "STATE_UPDATED"
+
+
 def update_invoice_failure_state(record):
     body = record["body"]
     failure_id = record["messageId"]
@@ -174,7 +223,7 @@ def update_invoice_failure_state(record):
         return "SKIPPED_ALREADY_PROCESSED"
 
     if status == "PROCESSING":
-        return "SKIPPED_PROCESSING"
+        return fail_timed_out_invoice(invoice, failure_id)
 
     if status == "FAILED":
         if invoice.get("last_failure_id") == failure_id:
