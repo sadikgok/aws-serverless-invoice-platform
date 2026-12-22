@@ -152,6 +152,10 @@ module "monitoring" {
     module.lambda.invoice_processor_log_group_name
   )
 
+  invoice_failure_handler_log_group_name = (
+    module.lambda.invoice_failure_handler_log_group_name
+  )
+
   # DynamoDB Module
 
   invoice_records_table_name = (

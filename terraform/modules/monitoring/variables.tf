@@ -49,6 +49,11 @@ variable "invoice_processor_log_group_name" {
   type        = string
 }
 
+variable "invoice_failure_handler_log_group_name" {
+  description = "Failure handler CloudWatch log group"
+  type        = string
+}
+
 variable "invoice_records_table_name" {
   description = "Invoice records DynamoDB table name"
   type        = string

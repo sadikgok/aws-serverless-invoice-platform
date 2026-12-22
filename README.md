@@ -37,7 +37,7 @@ This project addresses these challenges through a decoupled serverless architect
 | High-load average API latency | 99.94 ms |
 | High-load p95 API latency | 110.69 ms |
 | High-load p99 API latency | 248.10 ms |
-| Estimated variable cost per 10,000 invoices | $0.0483 |
+| Estimated variable cost per 10,000 invoices | $0.0495 |
 | Infrastructure provisioning | Terraform |
 | AWS Region | eu-north-1 (Stockholm) |
 
@@ -433,7 +433,8 @@ Amazon CloudWatch provides operational visibility across the serverless processi
 | SQS | ApproximateNumberOfMessagesVisible | Queue backlog |
 | SQS | ApproximateAgeOfOldestMessage | Processing delay |
 | SQS | NumberOfMessagesDeleted | Message consumption activity |
-| DLQ | ApproximateNumberOfMessagesVisible | Failed-message detection |
+| DLQ | ApproximateNumberOfMessagesVisible | Detects a failure handler that is not draining the DLQ |
+| Custom | InvoiceArchivedFailures | Permanently failed invoices archived from the DLQ |
 | Lambda | Invocations | Processing activity |
 | Lambda | Errors | Function-level failures |
 | Lambda | Duration | Execution performance |
@@ -528,6 +529,8 @@ After the high load test, every submitted invoice was looked up in DynamoDB with
 | Peak age of oldest message | 592 seconds |
 | Processing rate while draining the backlog | about 733 per minute (12 per second) |
 | Peak DLQ messages | 0 |
+| Lambda invocations | 2,003 |
+| Average / maximum Lambda duration | 490 ms / 802 ms |
 
 ![Queue behaviour during the 10,000-invoice test](docs/images/high-load-queue.png)
 
@@ -564,14 +567,14 @@ There are no continuously running EC2 application servers, NAT Gateways, applica
 
 - Lambda memory: 128 MB.
 - Average Lambda batch occupancy: five messages.
-- Average billed duration: 200 ms per invocation.
+- Average Lambda duration: 490 ms per invocation, measured during the 10,000-invoice test (2,003 invocations).
 - DynamoDB consumption: three WRUs and one RRU per invoice.
 - Log ingestion: approximately 2 KB per invoice.
 - Persistent storage: approximately 1 KB per invoice.
 - Illustrative fixed monitoring cost: $4.10 per month.
 - Free Tier benefits and promotional credits excluded.
 
-The unit prices and resource consumption values are modeling assumptions rather than verified billing measurements.
+Lambda duration and batch occupancy are based on measured values. The remaining unit prices and resource consumption values are modeling assumptions rather than verified billing measurements.
 
 ### Estimated Monthly Service Costs
 
@@ -579,13 +582,13 @@ The unit prices and resource consumption values are modeling assumptions rather 
 |---|---:|---:|---:|
 | API Gateway | $0.10 | $1.00 | $10.00 |
 | SQS | $0.06 | $0.56 | $5.60 |
-| Lambda | $0.01 | $0.12 | $1.23 |
+| Lambda | $0.02 | $0.24 | $2.44 |
 | DynamoDB Requests | $0.21 | $2.14 | $21.45 |
 | CloudWatch Logs | $0.10 | $1.00 | $10.00 |
-| Variable Processing Cost | $0.48 | $4.83 | $48.28 |
+| Variable Processing Cost | $0.49 | $4.95 | $49.49 |
 | Monitoring | $4.10 | $4.10 | $4.10 |
 | DynamoDB Storage | $0.03 | $0.27 | $2.69 |
-| **Estimated Monthly Total** | **$4.61** | **$9.20** | **$55.07** |
+| **Estimated Monthly Total** | **$4.62** | **$9.32** | **$56.28** |
 
 Totals are calculated using unrounded values.
 
@@ -593,11 +596,11 @@ Totals are calculated using unrounded values.
 
 | Workload | Estimated Variable Cost |
 |---|---:|
-| 10 invoices | $0.000048 |
-| 100 invoices | $0.000483 |
-| 1,000 invoices | $0.004828 |
-| 10,000 invoices | $0.048279 |
-| Total: 11,110 invoices | $0.053638 |
+| 10 invoices | $0.000049 |
+| 100 invoices | $0.000495 |
+| 1,000 invoices | $0.004949 |
+| 10,000 invoices | $0.049487 |
+| Total: 11,110 invoices | $0.054980 |
 
 ### Cost Optimization Strategies
 

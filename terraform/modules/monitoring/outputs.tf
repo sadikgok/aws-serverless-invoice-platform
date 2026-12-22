@@ -32,6 +32,7 @@ output "alarm_names" {
     aws_cloudwatch_metric_alarm.queue_age.alarm_name,
     aws_cloudwatch_metric_alarm.lambda_errors.alarm_name,
     aws_cloudwatch_metric_alarm.lambda_throttles.alarm_name,
-    aws_cloudwatch_metric_alarm.dlq_messages.alarm_name
+    aws_cloudwatch_metric_alarm.dlq_messages.alarm_name,
+    aws_cloudwatch_metric_alarm.archived_failures.alarm_name
   ]
 }

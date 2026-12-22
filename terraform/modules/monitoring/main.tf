@@ -9,6 +9,8 @@ locals {
   metric_namespace = "InvoicePlatform-${var.resource_suffix}"
   metric_name      = "InvoiceProcessingFailures"
 
+  archived_metric_name = "InvoiceArchivedFailures"
+
   dashboard_name = "InvoicePlatform-Operations-${var.resource_suffix}"
   sns_topic_name = "invoice-platform-alerts-${var.resource_suffix}"
 }
@@ -191,7 +193,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_throttles" {
 resource "aws_cloudwatch_metric_alarm" "dlq_messages" {
   alarm_name = "invoice-dlq-messages-${var.resource_suffix}"
 
-  alarm_description = "Failed invoice messages are waiting in the DLQ"
+  alarm_description = "DLQ messages are not being drained by the failure handler"
 
   namespace   = "AWS/SQS"
   metric_name = "ApproximateNumberOfMessagesVisible"
@@ -218,7 +220,59 @@ resource "aws_cloudwatch_metric_alarm" "dlq_messages" {
 
 
 # ==================================================
-# 9. CLOUDWATCH DASHBOARD
+# 9. ARCHIVED INVOICE FAILURE METRIC AND ALARM
+# ==================================================
+
+# The failure handler drains the DLQ within seconds, so queue depth alone
+# does not show that an invoice has permanently failed.
+
+resource "aws_cloudwatch_log_metric_filter" "archived_failures" {
+  name = "invoice-archived-failures-${var.resource_suffix}"
+
+  log_group_name = var.invoice_failure_handler_log_group_name
+
+  pattern = "{ $.event = \"FAILURE_ARCHIVED\" }"
+
+  metric_transformation {
+    name          = local.archived_metric_name
+    namespace     = local.metric_namespace
+    value         = "1"
+    default_value = 0
+    unit          = "Count"
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "archived_failures" {
+  alarm_name = "invoice-archived-failures-${var.resource_suffix}"
+
+  alarm_description = "One or more invoices permanently failed and were archived from the DLQ"
+
+  namespace   = local.metric_namespace
+  metric_name = local.archived_metric_name
+
+  statistic = "Sum"
+  period    = 60
+
+  evaluation_periods  = 1
+  datapoints_to_alarm = 1
+
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+
+  treat_missing_data = "notBreaching"
+
+  alarm_actions = [aws_sns_topic.alerts.arn]
+
+  depends_on = [
+    aws_cloudwatch_log_metric_filter.archived_failures
+  ]
+
+  tags = local.common_tags
+}
+
+
+# ==================================================
+# 10. CLOUDWATCH DASHBOARD
 # ==================================================
 
 resource "aws_cloudwatch_dashboard" "operations" {
@@ -554,7 +608,8 @@ resource "aws_cloudwatch_dashboard" "operations" {
           view   = "timeSeries"
 
           metrics = [
-            [local.metric_namespace, local.metric_name]
+            [local.metric_namespace, local.metric_name],
+            [local.metric_namespace, local.archived_metric_name]
           ]
         }
       }
