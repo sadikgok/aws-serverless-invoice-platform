@@ -1,5 +1,5 @@
-﻿"Invoices","PeakVisible","PeakInFlight","OldestAgeSec","Sent","Received","Deleted","PeakDlq"
-"10",,,,,,,"0"
-"100",,,,,,,"0"
-"1000",,,,,,,"0"
-"10000",,,,,,,"0"
+Invoices,PeakVisible,PeakInFlight,OldestAgeSec,Sent,Received,Deleted,PeakDlq
+10,0,0,0,10,10,10,0
+100,9,2,2,100,100,100,0
+1000,416,0,50,1000,1000,1000,0
+10000,7507,10,592,10000,10000,10000,0

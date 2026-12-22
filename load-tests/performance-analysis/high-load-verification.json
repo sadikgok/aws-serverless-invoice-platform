@@ -1,0 +1,14 @@
+{
+  "table": "invoice-records-tf",
+  "submitted_invoices": 10000,
+  "api_confirmed_invoices": 10000,
+  "api_unconfirmed_invoices": 0,
+  "dynamodb_records_found": 10000,
+  "processed_invoices": 10000,
+  "missing_invoices": 0,
+  "unexpected_status_count": 0,
+  "missing_keys": [],
+  "unexpected_status": [],
+  "api_unconfirmed_ids": [],
+  "verification_passed": true
+}

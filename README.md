@@ -30,6 +30,9 @@ This project addresses these challenges through a decoupled serverless architect
 | API acceptance success rate | 100% |
 | Failed API requests | 0 |
 | Client-side retry attempts | 0 |
+| High-load invoices verified as `PROCESSED` in DynamoDB | 10,000 of 10,000 |
+| High-load peak queue backlog | 7,507 messages |
+| High-load processing rate at concurrency 2 | about 12 invoices/s |
 | High-load achieved request rate | 48.77 RPS |
 | High-load average API latency | 99.94 ms |
 | High-load p95 API latency | 110.69 ms |
@@ -38,7 +41,7 @@ This project addresses these challenges through a decoupled serverless architect
 | Infrastructure provisioning | Terraform |
 | AWS Region | eu-north-1 (Stockholm) |
 
-The performance results represent measured API ingestion performance. API acceptance does not independently establish successful downstream processing or end-to-end invoice processing latency.
+API latency covers ingestion only. Downstream completion of the 10,000-invoice test was verified separately against DynamoDB and SQS metrics (see section 12).
 
 ---
 
@@ -82,12 +85,10 @@ flowchart TD
         Role["IAM Integration Role"]
         SQS["Amazon SQS<br/>invoice-processing"]
         Lambda["AWS Lambda<br/>invoice-processor"]
-        Records[("DynamoDB<br/>invoice-records")]
-        Locks[("DynamoDB<br/>invoice-locks")]
+        Records[("DynamoDB<br/>invoice-records<br/>Invoices · Locks · Status")]
         DLQ["Amazon SQS<br/>invoice-processing-dlq"]
         Failure["AWS Lambda<br/>failure-handler"]
         Archive[("DynamoDB<br/>invoice-failures")]
-        State[("DynamoDB<br/>Failure State")]
         CW["Amazon CloudWatch<br/>Logs · Metrics · Dashboard · Alarms"]
         SNS["Amazon SNS"]
         TF["Terraform"]
@@ -98,13 +99,12 @@ flowchart TD
         API -.-> Role
 
         SQS -->|"Event Source Mapping"| Lambda
-        Lambda -->|"Conditional Operations"| Locks
-        Lambda -->|"Persist Invoice"| Records
+        Lambda -->|"Conditional Lock and Persist"| Records
 
         SQS -->|"Redrive Policy"| DLQ
         DLQ --> Failure
-        Failure --> Archive
-        Failure --> State
+        Failure -->|"Archive Failure"| Archive
+        Failure -->|"Mark as FAILED"| Records
 
         API -.-> CW
         SQS -.-> CW
@@ -135,7 +135,7 @@ flowchart TD
     class API api
     class SQS,DLQ queue
     class Lambda,Failure compute
-    class Records,Locks,Archive,State database
+    class Records,Archive database
     class Role security
     class S3 storage
     class CW,SNS monitoring
@@ -195,6 +195,8 @@ Maximum concurrency is configured to limit simultaneous processing and control d
 ### 5.4 Idempotency and Distributed Locking
 
 DynamoDB conditional operations are used to coordinate invoice processing.
+
+The lock is stored on the invoice item itself in the `invoice-records` table, as a processing token with a 60-second lease. No separate lock table is needed.
 
 The implemented mechanisms address:
 
@@ -511,6 +513,28 @@ The platform was evaluated using progressively larger workloads.
 | p95 API Latency | 110.69 ms |
 | p99 API Latency | 248.10 ms |
 
+### End-to-End Processing Results
+
+After the high load test, every submitted invoice was looked up in DynamoDB with `load-tests/verify_results.py`. SQS metrics were collected from CloudWatch with `load-tests/collect_sqs_metrics.py`.
+
+| Metric | Measured Result |
+|---|---:|
+| Invoices submitted | 10,000 |
+| Invoices with status `PROCESSED` | 10,000 |
+| Missing invoices | 0 |
+| SQS messages sent / received / deleted | 10,000 / 10,000 / 10,000 |
+| Peak queue backlog | 7,507 messages |
+| Peak messages in flight | 10 |
+| Peak age of oldest message | 592 seconds |
+| Processing rate while draining the backlog | about 733 per minute (12 per second) |
+| Peak DLQ messages | 0 |
+
+![Queue behaviour during the 10,000-invoice test](docs/images/high-load-queue.png)
+
+The API accepted all invoices in about 3.5 minutes, while processing took about 14 minutes. The peak of 10 messages in flight matches the configured limit of two concurrent executions with five messages each.
+
+The queue age alarm (300-second threshold) entered the ALARM state at 21:07:59 UTC and sent an SNS email, which confirms that the alerting path works under real load.
+
 ### Performance Interpretation
 
 The results demonstrate that the API ingestion layer successfully accepted all requests during the tested workloads without client-side retries.
@@ -521,10 +545,11 @@ The asynchronous architecture allows the API to acknowledge accepted messages in
 
 ### Performance Limitations
 
-- API acceptance is not equivalent to completed invoice processing.
+- Business processing is simulated: the processor validates, locks, and records invoices but does not call a real ERP system. A real integration would lower the processing rate.
+- End-to-end completion was verified for the 10,000-invoice test.
 - API latency does not represent end-to-end processing latency.
 - The test does not establish maximum platform throughput.
-- Sustained production traffic may require different concurrency settings.
+- At concurrency 2, sustained traffic above about 12 invoices per second would grow the queue. Higher volumes require a higher concurrency limit.
 - Monthly workload projections are cost scenarios, not validated production capacity benchmarks.
 
 ---
