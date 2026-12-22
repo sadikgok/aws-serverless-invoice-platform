@@ -67,8 +67,9 @@ resource "aws_lambda_function" "invoice_processor" {
 
   environment {
     variables = {
-      INVOICE_TABLE = var.invoice_records_table_name
-      LEASE_SECONDS = tostring(var.lease_seconds)
+      INVOICE_TABLE     = var.invoice_records_table_name
+      LEASE_SECONDS     = tostring(var.lease_seconds)
+      SIMULATE_FAILURES = tostring(var.simulate_failures)
     }
   }
 

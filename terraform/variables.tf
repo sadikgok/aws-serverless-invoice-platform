@@ -26,3 +26,9 @@ variable "notification_email" {
   description = "Email address for CloudWatch alarm notifications"
   type        = string
 }
+
+variable "simulate_failures" {
+  description = "Enable simulated failures for test invoices INV-10003 and INV-10004"
+  type        = bool
+  default     = false
+}

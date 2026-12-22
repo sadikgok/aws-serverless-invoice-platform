@@ -14,6 +14,11 @@ table = dynamodb.Table(os.environ["INVOICE_TABLE"])
 
 LEASE_SECONDS = int(os.environ.get("LEASE_SECONDS", "60"))
 
+# Test-only switch, set from Terraform. Keep it off outside failure tests.
+SIMULATE_FAILURES = (
+    os.environ.get("SIMULATE_FAILURES", "false").lower() == "true"
+)
+
 
 # 1. Structured logging
 def log(event, **kwargs):
@@ -133,19 +138,17 @@ def acquire_lock(invoice, token):
         raise
 
 
-# 3. Business processing
+# 3. Failure simulation, used only for retry and DLQ tests
+def simulate_failure(invoice, attempts):
 
+    invoice_id = invoice["invoice_id"]
 
-def process_invoice(invoice, attempts):
+    # Temporary failure: succeeds on the second attempt
+    if invoice_id == "INV-10003" and attempts == 1:
 
-    # Test 05: Temporary failure
-    if (
-        invoice["invoice_id"] == "INV-10003"
-        and attempts == 1
-    ):
         log(
             "SIMULATED_TRANSIENT_FAILURE",
-            invoice_id=invoice["invoice_id"],
+            invoice_id=invoice_id,
             attempts=attempts
         )
 
@@ -153,18 +156,25 @@ def process_invoice(invoice, attempts):
             "ERP API temporarily unavailable: HTTP 503"
         )
 
-    # Test 06: Persistent failure
-    if invoice["invoice_id"] == "INV-10004":
+    # Persistent failure: ends up in the DLQ
+    if invoice_id == "INV-10004":
 
         log(
             "SIMULATED_PERSISTENT_FAILURE",
-            invoice_id=invoice["invoice_id"],
+            invoice_id=invoice_id,
             attempts=attempts
         )
 
         raise RuntimeError(
             "ERP API remains unavailable: HTTP 503"
         )
+
+
+# Business processing. A real ERP integration would be called here.
+def process_invoice(invoice, attempts):
+
+    if SIMULATE_FAILURES:
+        simulate_failure(invoice, attempts)
 
     log(
         "BUSINESS_PROCESSING",

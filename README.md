@@ -388,6 +388,14 @@ Terraform state files, credentials, and sensitive configuration values must not 
 | Failure Handler | Persist failure information for investigation |
 | Maximum Concurrency | Protect downstream processing resources |
 
+### Failure Simulation
+
+Two test invoice IDs trigger controlled failures: `INV-10003` fails once and then succeeds, and `INV-10004` always fails and reaches the DLQ. The simulation is disabled by default and is enabled only for testing:
+
+```bash
+terraform apply -var="simulate_failures=true"
+```
+
 ### Validated Failure Scenarios
 
 The following scenarios were exercised during project development:

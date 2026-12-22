@@ -92,6 +92,7 @@ module "lambda" {
   log_retention_days  = 14
   maximum_concurrency = 2
   lease_seconds       = 60
+  simulate_failures   = var.simulate_failures
 }
 
 

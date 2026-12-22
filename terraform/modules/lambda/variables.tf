@@ -95,3 +95,9 @@ variable "lease_seconds" {
   type        = number
   default     = 60
 }
+
+variable "simulate_failures" {
+  description = "Enable simulated failures for test invoices INV-10003 and INV-10004"
+  type        = bool
+  default     = false
+}
