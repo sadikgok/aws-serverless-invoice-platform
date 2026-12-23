@@ -1,5 +1,6 @@
 # AWS Serverless Invoice Processing Platform
 
+[![CI](https://github.com/sadikgok/aws-serverless-invoice-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/sadikgok/aws-serverless-invoice-platform/actions/workflows/ci.yml)
 ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazonwebservices)
 ![Terraform](https://img.shields.io/badge/Terraform-IaC-844FBA?logo=terraform)
 ![Python](https://img.shields.io/badge/Python-Lambda-3776AB?logo=python)
@@ -161,6 +162,7 @@ flowchart TD
 | Python | Invoice processing and load testing |
 | AWS CLI | Infrastructure validation and operational testing |
 | Git and GitHub | Version control and project documentation |
+| GitHub Actions | Automated unit tests and Terraform checks |
 
 ---
 
@@ -405,6 +407,8 @@ Unit tests run both Lambda functions against in-memory DynamoDB tables, without 
 pip install -r tests/requirements.txt
 python -m pytest tests
 ```
+
+GitHub Actions runs these tests on every push and pull request, together with `terraform fmt` and `terraform validate`. The pipeline has no AWS credentials and does not deploy.
 
 ### Validated Failure Scenarios
 
