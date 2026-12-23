@@ -552,6 +552,10 @@ The platform was evaluated using progressively larger workloads.
 | p95 API Latency | 110.69 ms |
 | p99 API Latency | 248.10 ms |
 
+The final part of the test run, shown at six times the original speed:
+
+![Load test finishing 10,000 invoice requests](docs/images/load-test.gif)
+
 ### End-to-End Processing Results
 
 After the high load test, every submitted invoice was looked up in DynamoDB with `load-tests/verify_results.py`. SQS metrics were collected from CloudWatch with `load-tests/collect_sqs_metrics.py`.
