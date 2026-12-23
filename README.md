@@ -683,11 +683,10 @@ The platform demonstrates scalable architectural principles without claiming unl
 
 - AWS account.
 - AWS CLI.
-- Terraform.
+- Terraform 1.10 or later.
 - Python 3.
 - Git.
 - Valid AWS credentials with appropriate permissions.
-- Access to the configured Terraform remote backend.
 
 ### Step 1 — Clone the Repository
 
@@ -714,19 +713,35 @@ aws configure get region
 
 The project targets `eu-north-1`.
 
-### Step 3 — Configure the Terraform Backend
+### Step 3 — Create the State Bucket and Settings
 
-Ensure that the S3 remote backend and state-locking configuration are available before initializing Terraform.
+The `bootstrap` configuration creates the S3 bucket that stores the Terraform state. Run it once per AWS account:
 
-For a new AWS account, configure the backend to use resources owned by that account.
+```bash
+cd terraform/bootstrap
+terraform init
+terraform apply
+cd ..
+```
 
-Review environment-specific variables and Lambda packaging requirements before deployment.
+Create your local settings from the example files:
+
+```bash
+cp backend.hcl.example backend.hcl
+cp terraform.tfvars.example terraform.tfvars
+```
+
+- In `backend.hcl`, set the bucket name printed by the bootstrap output `state_bucket_name`.
+- In `terraform.tfvars`, set the email address that receives the alarms.
+
+Both files are ignored by Git.
 
 ### Step 4 — Initialize Terraform
 
+Run the remaining commands in the `terraform` directory:
+
 ```bash
-cd terraform
-terraform init
+terraform init "-backend-config=backend.hcl"
 ```
 
 ### Step 5 — Validate Infrastructure
