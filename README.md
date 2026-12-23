@@ -38,7 +38,7 @@ This project addresses these challenges through a decoupled serverless architect
 | High-load average API latency | 99.94 ms |
 | High-load p95 API latency | 110.69 ms |
 | High-load p99 API latency | 248.10 ms |
-| Estimated variable cost per 10,000 invoices | $0.0495 |
+| Estimated variable cost per 10,000 invoices | $0.0428 |
 | Infrastructure provisioning | Terraform |
 | AWS Region | eu-north-1 (Stockholm) |
 
@@ -399,6 +399,18 @@ Two test invoice IDs trigger controlled failures: `INV-10003` fails once and the
 terraform apply -var="simulate_failures=true"
 ```
 
+### Permanent Failure Test
+
+A malformed message was sent to the deployed queue on 22 December 2026 to verify the full failure path. Three alarms reported it by email:
+
+| Time (UTC) | Alarm | Meaning |
+|---|---|---|
+| 16:42:04 | `invoice-processing-failures-tf` | First processing attempt failed |
+| 16:50:41 | `invoice-queue-age-tf` | Message has been in the queue for more than 300 seconds |
+| 16:51:02 | `invoice-archived-failures-tf` | Retries exhausted, message archived from the DLQ |
+
+![Archived failure alarm details from the SNS email](docs/images/archived-failure-alarm.png)
+
 ### Automated Tests
 
 Unit tests run both Lambda functions against in-memory DynamoDB tables, without an AWS account:
@@ -463,6 +475,10 @@ Amazon CloudWatch provides operational visibility across the serverless processi
 | Lambda | ConcurrentExecutions | Concurrent processing activity |
 | Lambda | Throttles | Concurrency-related limitations |
 | DynamoDB | ThrottledRequests | Database capacity issues |
+
+The dashboard during the 10,000-invoice test (times in UTC+3):
+
+![CloudWatch dashboard during the high load test](docs/images/cloudwatch-dashboard.png)
 
 CloudWatch alarms and SNS notifications provide a mechanism for detecting operational problems without continuously inspecting individual AWS services.
 
@@ -553,12 +569,17 @@ After the high load test, every submitted invoice was looked up in DynamoDB with
 | Peak DLQ messages | 0 |
 | Lambda invocations | 2,003 |
 | Average / maximum Lambda duration | 490 ms / 802 ms |
+| Average API Gateway latency, server side | about 7 to 9 ms |
 
 ![Queue behaviour during the 10,000-invoice test](docs/images/high-load-queue.png)
 
-The API accepted all invoices in about 3.5 minutes, while processing took about 14 minutes. The peak of 10 messages in flight matches the configured limit of two concurrent executions with five messages each.
+The API accepted all invoices in about 3.5 minutes, while processing took about 14 minutes. The peak of 10 messages in flight equals two batches of five, in line with the event source limit of two. CloudWatch reported a maximum of three concurrent Lambda executions, one above that setting.
+
+The API latency in the previous table was measured on the client and includes the network path from the test machine. API Gateway itself added less than 10 ms on average.
 
 The queue age alarm (300-second threshold) entered the ALARM state at 21:07:59 UTC and sent an SNS email, which confirms that the alerting path works under real load.
+
+![Queue age alarm details from the SNS email](docs/images/queue-age-alarm.png)
 
 ### Performance Interpretation
 
@@ -590,13 +611,13 @@ There are no continuously running EC2 application servers, NAT Gateways, applica
 - Lambda memory: 128 MB.
 - Average Lambda batch occupancy: five messages.
 - Average Lambda duration: 490 ms per invocation, measured during the 10,000-invoice test (2,003 invocations).
-- DynamoDB consumption: three WRUs and one RRU per invoice.
+- DynamoDB consumption: two WRUs and one RRU per invoice, measured during the 10,000-invoice test.
 - Log ingestion: approximately 2 KB per invoice.
 - Persistent storage: approximately 1 KB per invoice.
 - Illustrative fixed monitoring cost: $4.10 per month.
 - Free Tier benefits and promotional credits excluded.
 
-Lambda duration and batch occupancy are based on measured values. The remaining unit prices and resource consumption values are modeling assumptions rather than verified billing measurements.
+Lambda duration, batch occupancy, and DynamoDB consumption are based on measured values. The remaining unit prices and resource consumption values are modeling assumptions rather than verified billing measurements.
 
 ### Estimated Monthly Service Costs
 
@@ -605,12 +626,12 @@ Lambda duration and batch occupancy are based on measured values. The remaining 
 | API Gateway | $0.10 | $1.00 | $10.00 |
 | SQS | $0.06 | $0.56 | $5.60 |
 | Lambda | $0.02 | $0.24 | $2.44 |
-| DynamoDB Requests | $0.21 | $2.14 | $21.45 |
+| DynamoDB Requests | $0.15 | $1.48 | $14.75 |
 | CloudWatch Logs | $0.10 | $1.00 | $10.00 |
-| Variable Processing Cost | $0.49 | $4.95 | $49.49 |
+| Variable Processing Cost | $0.43 | $4.28 | $42.79 |
 | Monitoring | $4.10 | $4.10 | $4.10 |
 | DynamoDB Storage | $0.03 | $0.27 | $2.69 |
-| **Estimated Monthly Total** | **$4.62** | **$9.32** | **$56.28** |
+| **Estimated Monthly Total** | **$4.55** | **$8.65** | **$49.58** |
 
 Totals are calculated using unrounded values.
 
@@ -618,11 +639,11 @@ Totals are calculated using unrounded values.
 
 | Workload | Estimated Variable Cost |
 |---|---:|
-| 10 invoices | $0.000049 |
-| 100 invoices | $0.000495 |
-| 1,000 invoices | $0.004949 |
-| 10,000 invoices | $0.049487 |
-| Total: 11,110 invoices | $0.054980 |
+| 10 invoices | $0.000043 |
+| 100 invoices | $0.000428 |
+| 1,000 invoices | $0.004279 |
+| 10,000 invoices | $0.042787 |
+| Total: 11,110 invoices | $0.047537 |
 
 ### Cost Optimization Strategies
 
